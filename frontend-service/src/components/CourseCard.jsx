@@ -1,10 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Clock, BookOpen, Star } from 'lucide-react';
 import Button from './Button';
 import './CourseCard.css';
 
 const CourseCard = ({ id, title, instructor, rating, students, level, image, onEnroll, isEnrolling, isEnrolled }) => {
+    const navigate = useNavigate();
+
     return (
         <div className="course-card glass-panel group">
             <div className="course-image-wrapper">
@@ -13,7 +15,7 @@ const CourseCard = ({ id, title, instructor, rating, students, level, image, onE
                 </Link>
                 <div className="course-overlay">
                     {isEnrolled ? (
-                        <Button variant="secondary" size="sm">Continue Learning</Button>
+                        <Button variant="secondary" size="sm" onClick={() => navigate(`/course/${id}`)}>Continue Learning</Button>
                     ) : (
                         <Button variant="primary" size="sm" onClick={onEnroll} disabled={isEnrolling}>
                             {isEnrolling ? 'Enrolling...' : 'Enroll Now'}

@@ -44,6 +44,11 @@ spring:
           predicates:
             - Path=/enrollments/**
 
+        - id: certificate-service
+          uri: lb://CERTIFICATE-SERVICE
+          predicates:
+            - Path=/certificates/**
+
 eureka:
   client:
     service-url:

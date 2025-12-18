@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './DashboardPage.css';
 import { enrollmentService } from '../services/enrollmentService';
 import { studentService } from '../services/studentService';
 import { authService } from '../services/authService';
 import { courseService } from '../services/courseService';
+import { certificateService } from '../services/certificateService';
 import CourseCard from '../components/CourseCard';
-import { useNavigate } from 'react-router-dom';
+import Button from '../components/Button';
 
 const DashboardPage = () => {
     const [enrolledCourses, setEnrolledCourses] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [certLoading, setCertLoading] = useState(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -18,36 +21,24 @@ const DashboardPage = () => {
 
     const loadDashboard = async () => {
         const user = authService.getCurrentUser();
-        console.log("Dashboard: Current User", user);
         if (!user) {
             navigate('/login');
             return;
         }
 
         try {
-            // 1. Get Student
-            console.log("Dashboard: Fetching student for email", user.sub);
             const student = await studentService.getStudentByEmail(user.sub);
-            console.log("Dashboard: Fetched student", student);
-
             if (!student) {
-                console.error("Student not found");
                 setLoading(false);
                 return;
             }
 
-            // 2. Get Enrollments
-            console.log("Dashboard: Fetching enrollments for student ID", student.id);
             const enrollments = await enrollmentService.getEnrollmentsByStudent(student.id);
-            console.log("Dashboard: Fetched enrollments", enrollments);
-
-            // 3. Get Course Details for each enrollment
             const coursesPromises = enrollments.map(enrollment =>
                 courseService.getCourseById(enrollment.courseId)
             );
 
             const coursesData = await Promise.all(coursesPromises);
-            console.log("Dashboard: Fetched courses details", coursesData);
             setEnrolledCourses(coursesData);
 
         } catch (error) {
@@ -57,16 +48,28 @@ const DashboardPage = () => {
         }
     };
 
+    const handleGetCertificate = async (courseId) => {
+        setCertLoading(courseId);
+        try {
+            const user = authService.getCurrentUser();
+            const student = await studentService.getStudentByEmail(user.sub);
+
+            await certificateService.generateCertificate(student.id, courseId);
+            alert("Certificate generated and sent to your email!");
+        } catch (error) {
+            console.error("Failed to generate certificate", error);
+            alert("Failed to generate certificate. Please try again later.");
+        } finally {
+            setCertLoading(null);
+        }
+    };
+
     const handleUnenroll = async (courseId) => {
         if (!window.confirm("Are you sure you want to unenroll from this course?")) return;
 
         try {
             const user = authService.getCurrentUser();
             const student = await studentService.getStudentByEmail(user.sub);
-
-            // We need the enrollment ID, not just course ID. 
-            // Ideally backend should support delete by studentId + courseId, or we fetch enrollment first.
-            // Let's fetch enrollment first.
             const enrollment = await enrollmentService.checkEnrollment(student.id, courseId);
 
             if (enrollment) {
@@ -93,11 +96,21 @@ const DashboardPage = () => {
             ) : (
                 <div className="courses-grid">
                     {enrolledCourses.map(course => (
-                        <div key={course.id} className="relative group">
+                        <div key={course.id} className="relative group flex flex-col">
                             <CourseCard
                                 {...course}
                                 isEnrolled={true}
                             />
+                            <div className="mt-4 px-4 pb-4">
+                                <Button
+                                    variant="outline"
+                                    className="w-full"
+                                    onClick={() => handleGetCertificate(course.id)}
+                                    disabled={certLoading === course.id}
+                                >
+                                    {certLoading === course.id ? 'Generating...' : 'Get Certificate'}
+                                </Button>
+                            </div>
                             <button
                                 onClick={() => handleUnenroll(course.id)}
                                 className="absolute top-2 right-2 bg-red-500/80 hover:bg-red-600 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"

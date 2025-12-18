@@ -28,6 +28,10 @@ export default defineConfig({
         target: 'http://localhost:8888',
         changeOrigin: true,
       },
+      '/certificates': {
+        target: 'http://localhost:8888',
+        changeOrigin: true,
+      },
       // Fallback
       '/api': {
         target: 'http://localhost:8888',

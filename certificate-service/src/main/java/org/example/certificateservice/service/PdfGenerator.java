@@ -14,7 +14,12 @@ public class PdfGenerator {
 
     public String generateCertificate(String student, String course) {
         try {
-            String path = "certificates/" + student + "_" + course + ".pdf";
+            String safeStudent = student.replaceAll("[^a-zA-Z0-9.-]", "_");
+            String safeCourse = course.replaceAll("[^a-zA-Z0-9.-]", "_");
+            String path = "certificates/" + safeStudent + "_" + safeCourse + ".pdf";
+            java.io.File dir = new java.io.File("certificates");
+            if (!dir.exists())
+                dir.mkdirs();
 
             Document document = new Document(PageSize.A4, 50, 50, 70, 70); // marges
             PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(path));
@@ -56,8 +61,7 @@ public class PdfGenerator {
             Paragraph thanks = new Paragraph(
                     "Thank you for your dedication and hard work.\n" +
                             "We wish you continued success in your learning journey!",
-                    thanksFont
-            );
+                    thanksFont);
             thanks.setAlignment(Element.ALIGN_CENTER);
             thanks.setSpacingBefore(20);
             thanks.setSpacingAfter(20);
