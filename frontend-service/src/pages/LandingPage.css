@@ -19,14 +19,16 @@
 }
 
 .hero-badge {
-    background: hsla(var(--hue-primary), 70%, 60%, 0.1);
-    color: var(--color-primary-light);
-    padding: 0.5rem 1rem;
+    background: rgba(124, 58, 237, 0.1);
+    color: #a78bfa;
+    padding: 0.5rem 1.25rem;
     border-radius: 50px;
     font-size: 0.875rem;
     font-weight: 500;
     margin-bottom: 1.5rem;
-    border: 1px solid hsla(var(--hue-primary), 70%, 60%, 0.2);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+    backdrop-filter: blur(4px);
 }
 
 .hero-title {

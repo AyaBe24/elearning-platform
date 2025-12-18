@@ -11,10 +11,7 @@ export default defineConfig({
         target: 'http://localhost:8888',
         changeOrigin: true,
       },
-      '/auth': {
-        target: 'http://localhost:8888',
-        changeOrigin: true,
-      },
+
       '/courses': {
         target: 'http://localhost:8888',
         changeOrigin: true,
@@ -24,6 +21,10 @@ export default defineConfig({
         changeOrigin: true,
       },
       '/teachers': {
+        target: 'http://localhost:8888',
+        changeOrigin: true,
+      },
+      '/enrollments': {
         target: 'http://localhost:8888',
         changeOrigin: true,
       },

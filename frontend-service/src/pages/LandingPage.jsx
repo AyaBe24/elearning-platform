@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import './LandingPage.css';
 
@@ -22,8 +23,12 @@ const LandingPage = () => {
                     </p>
 
                     <div className="hero-actions animate-fade-in" style={{ animationDelay: '0.3s' }}>
-                        <Button size="lg" variant="primary">Start Learning Now</Button>
-                        <Button size="lg" variant="outline">Browse Courses</Button>
+                        <Link to="/courses">
+                            <Button size="lg" variant="primary">Start Learning Now</Button>
+                        </Link>
+                        <Link to="/courses">
+                            <Button size="lg" variant="outline">Browse Courses</Button>
+                        </Link>
                     </div>
 
                     <div className="hero-stats glass-panel animate-fade-in" style={{ animationDelay: '0.5s' }}>

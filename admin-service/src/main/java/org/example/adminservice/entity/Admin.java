@@ -1,7 +1,5 @@
 package org.example.adminservice.entity;
 
-
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,6 +19,4 @@ public class Admin {
 
     @Column(unique = true)
     private String email;
-
-    private String password;
 }

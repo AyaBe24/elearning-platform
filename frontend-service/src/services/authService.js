@@ -33,5 +33,29 @@ export const authService = {
 
     logout: () => {
         localStorage.removeItem('token');
+    },
+
+    getCurrentUser: () => {
+        const token = localStorage.getItem('token');
+        if (!token) return null;
+        try {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function (c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            return JSON.parse(jsonPayload);
+        } catch (e) {
+            return null;
+        }
+    },
+
+    getAllUsers: async () => {
+        const response = await api.get(`${AUTH_SERVICE_URL}/users`);
+        return response.data;
+    },
+
+    deleteUser: async (id) => {
+        await api.delete(`${AUTH_SERVICE_URL}/users/${id}`);
     }
 };

@@ -1,17 +1,94 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import CourseCard from '../components/CourseCard';
 import './CoursesPage.css';
+import { courseService } from '../services/courseService';
+import { enrollmentService } from '../services/enrollmentService';
+import { studentService } from '../services/studentService';
+import { authService } from '../services/authService';
+import { useNavigate } from 'react-router-dom';
 
 const CoursesPage = () => {
-    // Mock Data using unsplash images
-    const courses = [
-        { id: 1, title: 'Complete Web Design Course', instructor: 'Sarah Smith', rating: 4.8, level: 'Beginner', image: 'https://images.unsplash.com/photo-1587440871875-191322ee64b0?auto=format&fit=crop&q=80&w=600' },
-        { id: 2, title: 'Advanced React Patterns', instructor: 'Mike Johnson', rating: 4.9, level: 'Advanced', image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=600' },
-        { id: 3, title: 'Python for Data Science', instructor: 'Emily Chen', rating: 4.7, level: 'Intermediate', image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&q=80&w=600' },
-        { id: 4, title: 'UI/UX Design Masterclass', instructor: 'Alex Turner', rating: 4.9, level: 'All Levels', image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=600' },
-        { id: 5, title: 'Machine Learning A-Z', instructor: 'David Miller', rating: 4.6, level: 'Advanced', image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&q=80&w=600' },
-        { id: 6, title: 'Digital Marketing 101', instructor: 'Lisa Wang', rating: 4.5, level: 'Beginner', image: 'https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&q=80&w=600' },
-    ];
+    const [courses, setCourses] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [enrolling, setEnrolling] = useState(null); // Course ID being enrolled
+    const navigate = useNavigate();
+
+    const [enrolledCourseIds, setEnrolledCourseIds] = useState([]);
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
+    const loadData = async () => {
+        try {
+            const coursesData = await courseService.getAllCourses();
+            setCourses(coursesData);
+
+            const user = authService.getCurrentUser();
+            if (user && user.role === 'STUDENT') {
+                try {
+                    const student = await studentService.getStudentByEmail(user.sub);
+                    if (student) {
+                        const enrollments = await enrollmentService.getEnrollmentsByStudent(student.id);
+                        setEnrolledCourseIds(enrollments.map(e => e.courseId));
+                    }
+                } catch (err) {
+                    console.error("Failed to load enrollments", err);
+                }
+            }
+        } catch (error) {
+            console.error("Failed to load data", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleEnroll = async (courseId) => {
+        const user = authService.getCurrentUser();
+        if (!user) {
+            navigate('/login');
+            return;
+        }
+
+        if (user.role !== 'STUDENT') {
+            alert("Only students can enroll in courses. Please register as a student.");
+            return;
+        }
+
+        setEnrolling(courseId);
+        try {
+            // 1. Get Student ID from Email
+            let student;
+            try {
+                student = await studentService.getStudentByEmail(user.sub);
+            } catch (err) {
+                if (err.response && err.response.status === 404) {
+                    alert("Student profile not found. Please register as a student.");
+                    return;
+                }
+                throw err;
+            }
+
+            if (!student) {
+                alert("Student profile not found. Please register as a student.");
+                return;
+            }
+
+            // 2. Enroll
+            await enrollmentService.enrollStudent(student.id, courseId);
+            alert("Successfully enrolled!");
+        } catch (error) {
+            console.error("Enrollment failed", error);
+            const message = error.response?.data?.message || error.response?.data?.message || "Enrollment failed. Please try again.";
+            // Note: sometimes error.response.data is the message string itself, sometimes it's an object
+            const displayMsg = typeof error.response?.data === 'string' ? error.response.data : message;
+            alert(displayMsg);
+        } finally {
+            setEnrolling(null);
+        }
+    };
+
+    if (loading) return <div className="text-center mt-20">Loading courses...</div>;
 
     return (
         <div className="courses-page container">
@@ -22,7 +99,13 @@ const CoursesPage = () => {
 
             <div className="courses-grid">
                 {courses.map(course => (
-                    <CourseCard key={course.id} {...course} />
+                    <CourseCard
+                        key={course.id}
+                        {...course}
+                        onEnroll={() => handleEnroll(course.id)}
+                        isEnrolling={enrolling === course.id}
+                        isEnrolled={enrolledCourseIds.includes(course.id)}
+                    />
                 ))}
             </div>
         </div>

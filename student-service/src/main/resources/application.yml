@@ -3,10 +3,10 @@ server:
 
 spring:
   application:
-    name: STUDENT-SERVICE  # Use uppercase to match gateway
+    name: student-service
 
   datasource:
-    url: jdbc:h2:mem:studentDB
+    url: jdbc:h2:file:./data/studentDB
     driverClassName: org.h2.Driver
     username: sa
     password:
@@ -25,6 +25,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
 
 management:
   endpoints:

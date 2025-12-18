@@ -1,15 +1,24 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Clock, BookOpen, Star } from 'lucide-react';
 import Button from './Button';
 import './CourseCard.css';
 
-const CourseCard = ({ title, instructor, rating, students, level, image }) => {
+const CourseCard = ({ id, title, instructor, rating, students, level, image, onEnroll, isEnrolling, isEnrolled }) => {
     return (
         <div className="course-card glass-panel group">
             <div className="course-image-wrapper">
-                <img src={image} alt={title} className="course-image" />
+                <Link to={`/course/${id}`}>
+                    <img src={image} alt={title} className="course-image" />
+                </Link>
                 <div className="course-overlay">
-                    <Button variant="primary" size="sm">Preview</Button>
+                    {isEnrolled ? (
+                        <Button variant="secondary" size="sm">Continue Learning</Button>
+                    ) : (
+                        <Button variant="primary" size="sm" onClick={onEnroll} disabled={isEnrolling}>
+                            {isEnrolling ? 'Enrolling...' : 'Enroll Now'}
+                        </Button>
+                    )}
                 </div>
             </div>
 

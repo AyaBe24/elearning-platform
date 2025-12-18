@@ -1,12 +1,12 @@
 package org.example.authenticationservice.dto;
 
-
-
 import lombok.Getter;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 public class RegisterRequest {
     private String email;
     private String password;
+    private String role;
 }

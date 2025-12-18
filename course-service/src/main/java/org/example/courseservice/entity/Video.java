@@ -1,6 +1,5 @@
 package org.example.courseservice.entity;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,5 +20,6 @@ public class Video {
 
     @ManyToOne
     @JoinColumn(name = "course_id")
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private Course course;
 }

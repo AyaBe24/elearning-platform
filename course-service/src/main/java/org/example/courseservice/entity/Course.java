@@ -1,7 +1,5 @@
 package org.example.courseservice.entity;
 
-
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,6 +19,8 @@ public class Course {
     private String title;
     private String description;
     private String category;
+    private String level; // Beginner, Intermediate, Advanced
+    private String image; // URL to image
 
     private Long teacherId;
 

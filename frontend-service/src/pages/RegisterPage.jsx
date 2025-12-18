@@ -36,7 +36,8 @@ const RegisterPage = () => {
             navigate('/login');
         } catch (err) {
             console.error('Registration Error:', err);
-            const message = err.response?.data?.message || err.response?.data || 'Registration failed. Please try again.';
+            console.error('Registration Error:', err);
+            const message = err.response?.data?.message || err.response?.data?.error || err.message || 'Registration failed.';
             setError(typeof message === 'string' ? message : JSON.stringify(message));
         } finally {
             setLoading(false);

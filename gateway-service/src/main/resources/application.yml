@@ -7,6 +7,13 @@ spring:
 
   cloud:
     gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
       discovery:
         locator:
           enabled: false
@@ -20,7 +27,7 @@ spring:
         - id: course-service
           uri: lb://COURSE-SERVICE
           predicates:
-            - Path=/courses/**
+            - Path=/courses/**, /api/videos/**
 
         - id: student-service
           uri: lb://STUDENT-SERVICE
@@ -31,6 +38,11 @@ spring:
           uri: lb://TEACHER-SERVICE
           predicates:
             - Path=/teachers/**
+
+        - id: enrollment-service
+          uri: lb://ENROLLMENT-SERVICE
+          predicates:
+            - Path=/enrollments/**
 
 eureka:
   client:

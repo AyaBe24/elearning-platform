@@ -17,8 +17,13 @@ const LoginPage = () => {
         setError('');
 
         try {
-            await authService.login(formData.email, formData.password);
-            navigate('/dashboard');
+            const response = await authService.login(formData.email, formData.password);
+            const user = authService.getCurrentUser();
+            if (user && user.role === 'ADMIN') {
+                navigate('/admin-dashboard');
+            } else {
+                navigate('/dashboard');
+            }
         } catch (err) {
             setError('Invalid credentials. Please try again.');
         } finally {

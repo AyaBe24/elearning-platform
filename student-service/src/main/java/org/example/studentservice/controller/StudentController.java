@@ -1,6 +1,5 @@
 package org.example.studentservice.controller;
 
-
 import org.example.studentservice.entity.Student;
 import org.example.studentservice.service.StudentService;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +27,11 @@ public class StudentController {
     @GetMapping("/{id}")
     public Student getStudent(@PathVariable Long id) {
         return studentService.getStudentById(id);
+    }
+
+    @GetMapping("/email/{email}")
+    public Student getStudentByEmail(@PathVariable String email) {
+        return studentService.getStudentByEmail(email);
     }
 
     @DeleteMapping("/{id}")
