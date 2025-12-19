@@ -1,13 +1,218 @@
 .login-page {
     min-height: calc(100vh - 100px);
-    /* Adjust for navbar */
-    padding-top: 80px;
+    padding-top: 100px;
+    padding-bottom: 4rem;
+    position: relative;
+}
+
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.15), transparent);
+    opacity: 0.3;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.login-page::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: 10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(219, 39, 119, 0.15), transparent);
+    opacity: 0.3;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
 }
 
 .login-card {
     width: 100%;
-    max-width: 400px;
-    padding: 2.5rem;
+    max-width: 450px;
+    padding: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.login-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--color-text-main), var(--color-primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-card>p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    margin-top: 2rem;
+}
+
+.login-form .input-group:last-of-type {
+    margin-bottom: 1.5rem;
+}
+
+.login-form>div.flex {
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.login-form label {
+    color: var(--color-text-muted);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.login-form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+    border-radius: 4px;
+}
+
+.login-form a {
+    color: var(--color-primary-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.login-form a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.text-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.login-card>div:last-child {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.login-card>div:last-child a {
+    color: var(--color-primary-light);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.login-card>div:last-child a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* Register Page Role Selection */
+.role-selection {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.role-button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    transition: all var(--transition-smooth);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.role-button.student {
+    background: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+}
+
+.role-button.student:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.45);
+}
+
+.role-button.teacher {
+    background: var(--color-secondary);
+    color: white;
+    box-shadow: 0 4px 16px rgba(219, 39, 119, 0.35);
+}
+
+.role-button.teacher:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 6px 24px rgba(219, 39, 119, 0.45);
+}
+
+.role-button.inactive {
+    background: transparent;
+    color: var(--color-text-muted);
+    border-color: var(--glass-border);
+}
+
+.role-button.inactive:hover {
+    color: var(--color-text-main);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border-hover);
+}
+
+@media (max-width: 640px) {
+    .login-card {
+        padding: 2rem 1.5rem;
+        max-width: 100%;
+    }
+
+    .login-card h2 {
+        font-size: 1.75rem;
+    }
+
+    .role-selection {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .role-button {
+        width: 100%;
+    }
 }
 
 .mb-4 {

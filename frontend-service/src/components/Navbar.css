@@ -6,9 +6,9 @@
     width: 90%;
     max-width: 1200px;
     z-index: 1000;
-    padding: 1rem 0;
+    padding: 0.875rem 2rem;
     border-radius: 100px;
-    /* Pill shape */
+    transition: all var(--transition-smooth);
 }
 
 .nav-content {
@@ -21,6 +21,15 @@
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all var(--transition-fast);
+}
+
+.logo:hover {
+    filter: brightness(1.1);
 }
 
 .nav-links {
@@ -32,11 +41,29 @@
     color: var(--color-text-muted);
     font-size: 0.95rem;
     font-weight: 500;
-    transition: color 0.2s;
+    transition: all var(--transition-fast);
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transition: width var(--transition-smooth);
+    border-radius: 2px;
 }
 
 .nav-link:hover {
     color: var(--color-text-main);
+}
+
+.nav-link:hover::after {
+    width: 100%;
 }
 
 .nav-actions {

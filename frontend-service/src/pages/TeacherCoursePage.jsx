@@ -3,6 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { courseService } from '../services/courseService';
 import { videoService } from '../services/videoService';
 import Button from '../components/Button';
+import Input from '../components/Input';
+import { Video, Plus, ExternalLink, Clock, PlayCircle } from 'lucide-react';
+import './TeacherCoursePage.css';
 
 const TeacherCoursePage = () => {
     const { courseId } = useParams();
@@ -45,71 +48,113 @@ const TeacherCoursePage = () => {
     if (!course) return <div className="text-center mt-20">Course not found</div>;
 
     return (
-        <div className="container" style={{ paddingTop: '100px' }}>
-            <Button variant="ghost" onClick={() => navigate('/teacher-dashboard')} className="mb-4">
+        <div className="teacher-course-page container">
+            <Button variant="ghost" onClick={() => navigate('/teacher-dashboard')} className="back-button">
                 ← Back to Dashboard
             </Button>
 
-            <div className="glass-panel p-8 mb-8">
-                <h1 className="text-2xl font-bold mb-2">{course.title}</h1>
-                <p className="text-muted">{course.description}</p>
+            <div className="course-header glass-panel">
+                <div className="course-header-content">
+                    <div className="course-header-icon">
+                        <Video size={32} />
+                    </div>
+                    <div>
+                        <h1>{course.title}</h1>
+                        <p>{course.description}</p>
+                        <div className="course-header-meta">
+                            <span className="course-meta-item">
+                                <Video size={16} />
+                                {videos.length} {videos.length === 1 ? 'Video' : 'Videos'}
+                            </span>
+                            <span className="course-meta-item">
+                                <Clock size={16} />
+                                {videos.reduce((total, v) => total + (v.duration || 0), 0)} min total
+                            </span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid">
                 {/* Add Video Form */}
-                <div className="glass-panel p-6">
-                    <h2 className="text-xl mb-4">Add New Video</h2>
-                    <form onSubmit={handleAddVideo} className="space-y-4">
-                        <div>
-                            <label className="block mb-2">Video Title</label>
-                            <input
-                                type="text"
-                                className="w-full p-2 rounded bg-white/10 border border-white/20 text-white"
-                                value={newVideo.title}
-                                onChange={e => setNewVideo({ ...newVideo, title: e.target.value })}
-                                required
-                            />
+                <div className="form-section glass-panel">
+                    <div className="section-header">
+                        <div className="section-icon">
+                            <Plus size={20} />
                         </div>
                         <div>
-                            <label className="block mb-2">YouTube URL</label>
-                            <input
-                                type="url"
-                                className="w-full p-2 rounded bg-white/10 border border-white/20 text-white"
-                                value={newVideo.url}
-                                onChange={e => setNewVideo({ ...newVideo, url: e.target.value })}
-                                placeholder="https://youtube.com/watch?v=..."
-                                required
-                            />
+                            <h2>Add New Video</h2>
+                            <p className="section-subtitle">Add a new video to your course</p>
                         </div>
-                        <div>
-                            <label className="block mb-2">Duration (minutes)</label>
-                            <input
-                                type="number"
-                                className="w-full p-2 rounded bg-white/10 border border-white/20 text-white"
-                                value={newVideo.duration}
-                                onChange={e => setNewVideo({ ...newVideo, duration: parseInt(e.target.value) })}
-                                required
-                            />
-                        </div>
-                        <Button variant="primary" type="submit">Add Video</Button>
+                    </div>
+                    <form onSubmit={handleAddVideo}>
+                        <Input
+                            label="Video Title"
+                            type="text"
+                            value={newVideo.title}
+                            onChange={e => setNewVideo({ ...newVideo, title: e.target.value })}
+                            placeholder="Enter video title"
+                            required
+                        />
+                        <Input
+                            label="YouTube URL"
+                            type="url"
+                            value={newVideo.url}
+                            onChange={e => setNewVideo({ ...newVideo, url: e.target.value })}
+                            placeholder="https://youtube.com/watch?v=..."
+                            required
+                        />
+                        <Input
+                            label="Duration (minutes)"
+                            type="number"
+                            value={newVideo.duration}
+                            onChange={e => setNewVideo({ ...newVideo, duration: parseInt(e.target.value) })}
+                            placeholder="0"
+                            required
+                        />
+                        <Button variant="primary" type="submit" className="w-full mt-4">
+                            <Plus size={18} style={{ marginRight: '0.5rem' }} />
+                            Add Video
+                        </Button>
                     </form>
                 </div>
 
                 {/* Video List */}
-                <div className="glass-panel p-6">
-                    <h2 className="text-xl mb-4">Course Videos</h2>
+                <div className="videos-section glass-panel">
+                    <div className="section-header">
+                        <div className="section-icon">
+                            <PlayCircle size={20} />
+                        </div>
+                        <div>
+                            <h2>Course Videos</h2>
+                            <p className="section-subtitle">{videos.length} {videos.length === 1 ? 'video' : 'videos'} in this course</p>
+                        </div>
+                    </div>
                     {videos.length === 0 ? (
-                        <p className="text-muted">No videos added yet.</p>
+                        <div className="empty-state">
+                            <Video size={48} style={{ color: 'var(--color-text-muted)', marginBottom: '1rem', opacity: 0.5 }} />
+                            <p>No videos added yet.</p>
+                            <p className="empty-state-hint">Add your first video using the form on the left</p>
+                        </div>
                     ) : (
-                        <div className="space-y-4">
-                            {videos.map(video => (
-                                <div key={video.id} className="p-4 rounded bg-white/5 border border-white/10 flex justify-between items-center">
-                                    <div>
-                                        <h4 className="font-medium">{video.title}</h4>
-                                        <span className="text-xs text-muted">{video.duration} mins</span>
+                        <div className="video-list">
+                            {videos.map((video, index) => (
+                                <div key={video.id} className="video-item-list">
+                                    <div className="video-item-number">
+                                        {index + 1}
                                     </div>
-                                    <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-blue-400 text-sm hover:underline">
-                                        Watch on YouTube
+                                    <div className="video-item-content">
+                                        <h4>{video.title}</h4>
+                                        <div className="video-item-meta">
+                                            <span>
+                                                <Clock size={14} />
+                                                {video.duration} mins
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <a href={video.url} target="_blank" rel="noopener noreferrer" className="video-link">
+                                        <ExternalLink size={16} style={{ marginRight: '0.5rem' }} />
+                                        Watch
                                     </a>
                                 </div>
                             ))}

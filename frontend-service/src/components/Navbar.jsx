@@ -1,11 +1,12 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Button from './Button';
 import './Navbar.css';
 import { authService } from '../services/authService';
 
 const Navbar = () => {
     const navigate = useNavigate();
+    const location = useLocation();
     const user = authService.getCurrentUser();
 
     const handleLogout = () => {
@@ -23,7 +24,7 @@ const Navbar = () => {
                     {user && user.role === 'STUDENT' && <Link to="/dashboard" className="nav-link">Student Dashboard</Link>}
                     {user && user.role === 'TEACHER' && <Link to="/teacher-dashboard" className="nav-link">Teacher Dashboard</Link>}
                     {user && user.role === 'ADMIN' && <Link to="/admin-dashboard" className="nav-link">Admin Dashboard</Link>}
-                    <a href="#" className="nav-link">Community</a>
+
                 </div>
 
                 <div className="nav-actions">

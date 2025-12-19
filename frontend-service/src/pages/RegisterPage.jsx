@@ -55,24 +55,24 @@ const RegisterPage = () => {
                 <p className="text-center text-muted mb-6">Join our community today</p>
 
                 {/* Role Selection */}
-                <div className="flex justify-center gap-4 mb-8">
+                <div className="role-selection">
                     <button
                         type="button"
-                        className={`px-4 py-2 rounded-lg transition-all ${role === 'student' ? 'bg-primary text-white shadow-lg' : 'bg-transparent text-muted hover:text-white'}`}
+                        className={`role-button ${role === 'student' ? 'student' : 'inactive'}`}
                         onClick={() => setRole('student')}
                     >
                         Student
                     </button>
                     <button
                         type="button"
-                        className={`px-4 py-2 rounded-lg transition-all ${role === 'teacher' ? 'bg-secondary text-white shadow-lg' : 'bg-transparent text-muted hover:text-white'}`}
+                        className={`role-button ${role === 'teacher' ? 'teacher' : 'inactive'}`}
                         onClick={() => setRole('teacher')}
                     >
                         Teacher
                     </button>
                 </div>
 
-                {error && <div className="text-danger text-center mb-4 text-sm" style={{ color: '#ff4d4f' }}>{error}</div>}
+                {error && <div className="text-danger text-center mb-4">{error}</div>}
 
                 <form className="login-form" onSubmit={handleSubmit}>
                     <Input

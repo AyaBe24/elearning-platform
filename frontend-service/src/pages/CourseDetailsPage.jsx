@@ -7,6 +7,7 @@ import { studentService } from '../services/studentService';
 import { authService } from '../services/authService';
 import Button from '../components/Button';
 import { PlayCircle, Lock } from 'lucide-react';
+import './CourseDetailsPage.css';
 
 const CourseDetailsPage = () => {
     const { courseId } = useParams();
@@ -94,75 +95,76 @@ const CourseDetailsPage = () => {
     if (!course) return <div className="text-center mt-20">Course not found</div>;
 
     return (
-        <div className="container" style={{ paddingTop: '100px' }}>
-            <Button variant="ghost" onClick={() => navigate('/courses')} className="mb-4">
-                ← Back to Courses
-            </Button>
+        <div className="course-details-page">
+            <div className="container">
+                <Button variant="ghost" onClick={() => navigate('/courses')} className="back-button">
+                    ← Back to Courses
+                </Button>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Main Content Area */}
-                <div className="lg:col-span-2">
-                    {/* Video Player */}
-                    <div className="glass-panel overflow-hidden aspect-video mb-6 relative bg-black">
-                        {isEnrolled && activeVideo ? (
-                            <iframe
-                                width="100%"
-                                height="100%"
-                                src={`https://www.youtube.com/embed/${getVideoId(activeVideo.url)}`}
-                                title={activeVideo.title}
-                                frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            ></iframe>
-                        ) : (
-                            <div className="flex flex-col items-center justify-center h-full text-center p-8">
-                                {isEnrolled ? (
-                                    <p>Select a video to start watching</p>
-                                ) : (
-                                    <>
-                                        <Lock size={48} className="mb-4 text-white/50" />
-                                        <h3 className="text-xl font-bold mb-2">Enroll to Watch</h3>
-                                        <p className="text-muted mb-4">Join this course to access all video content.</p>
-                                        <Button variant="primary" onClick={handleEnroll}>Enroll Now</Button>
-                                    </>
-                                )}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {/* Main Content Area */}
+                    <div className="lg:col-span-2">
+                        {/* Video Player */}
+                        <div className="video-player-container glass-panel aspect-video">
+                            {isEnrolled && activeVideo ? (
+                                <iframe
+                                    width="100%"
+                                    height="100%"
+                                    src={`https://www.youtube.com/embed/${getVideoId(activeVideo.url)}`}
+                                    title={activeVideo.title}
+                                    frameBorder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                ></iframe>
+                            ) : (
+                                <div className="video-locked" style={{
+                                    backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${course.image || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"})`,
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center'
+                                }}>
+                                    {isEnrolled ? (
+                                        <p>Select a video to start watching</p>
+                                    ) : (
+                                        <>
+                                            <Lock size={48} />
+                                            <h3>Enroll to Watch</h3>
+                                            <p>Join this course to access all video content.</p>
+                                            <Button variant="primary" onClick={handleEnroll}>Enroll Now</Button>
+                                        </>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="course-info glass-panel">
+                            <h1>{course.title}</h1>
+                            <p>{course.description}</p>
+                        </div>
+                    </div>
+
+                    {/* Sidebar / Playlist */}
+                    <div className="lg:col-span-1">
+                        <div className="video-playlist glass-panel">
+                            <h3>Course Content</h3>
+                            <div>
+                                {videos.map((video, index) => (
+                                    <button
+                                        key={video.id}
+                                        onClick={() => isEnrolled && setActiveVideo(video)}
+                                        disabled={!isEnrolled}
+                                        className={`video-item ${activeVideo?.id === video.id ? 'active' : ''} ${!isEnrolled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                    >
+                                        <div className="video-number">{index + 1}</div>
+                                        <div className="video-content">
+                                            <p>{video.title}</p>
+                                            <span>{video.duration} mins</span>
+                                        </div>
+                                        {activeVideo?.id === video.id && <PlayCircle size={16} className="video-icon" style={{ color: 'var(--color-primary)' }} />}
+                                        {!isEnrolled && <Lock size={14} style={{ color: 'var(--color-text-muted)' }} />}
+                                    </button>
+                                ))}
+                                {videos.length === 0 && <p className="text-muted text-sm">No videos available.</p>}
                             </div>
-                        )}
-                    </div>
-
-                    <div className="glass-panel p-8">
-                        <h1 className="text-3xl font-bold mb-4">{course.title}</h1>
-                        <p className="text-muted leading-relaxed">{course.description}</p>
-                    </div>
-                </div>
-
-                {/* Sidebar / Playlist */}
-                <div className="lg:col-span-1">
-                    <div className="glass-panel p-6 h-full">
-                        <h3 className="text-xl font-bold mb-4">Course Content</h3>
-                        <div className="space-y-2">
-                            {videos.map((video, index) => (
-                                <button
-                                    key={video.id}
-                                    onClick={() => isEnrolled && setActiveVideo(video)}
-                                    disabled={!isEnrolled}
-                                    className={`w-full text-left p-4 rounded transition-all flex items-center gap-3
-                                        ${activeVideo?.id === video.id ? 'bg-primary/20 border-primary/50' : 'bg-white/5 hover:bg-white/10'}
-                                        ${!isEnrolled && 'opacity-50 cursor-not-allowed'}
-                                    `}
-                                >
-                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">
-                                        {index + 1}
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <p className="font-medium truncate">{video.title}</p>
-                                        <span className="text-xs text-muted">{video.duration} mins</span>
-                                    </div>
-                                    {activeVideo?.id === video.id && <PlayCircle size={16} className="text-primary" />}
-                                    {!isEnrolled && <Lock size={14} className="text-muted" />}
-                                </button>
-                            ))}
-                            {videos.length === 0 && <p className="text-muted text-sm">No videos available.</p>}
                         </div>
                     </div>
                 </div>

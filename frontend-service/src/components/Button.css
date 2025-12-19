@@ -2,14 +2,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 500;
-    border-radius: 8px;
-    transition: all var(--transition-fast);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all var(--transition-smooth);
     cursor: pointer;
     border: none;
     font-family: inherit;
     position: relative;
     overflow: hidden;
+    gap: 0.5rem;
 }
 
 .btn:active {
@@ -20,57 +21,71 @@
 .btn-primary {
     background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
     color: white;
-    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .btn-primary:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
-    transform: translateY(-1px);
+    filter: brightness(1.15);
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.45);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
-    background-color: var(--color-secondary);
+    background: linear-gradient(135deg, var(--color-secondary), hsl(var(--hue-secondary), 90%, 50%));
     color: white;
+    box-shadow: 0 4px 16px rgba(219, 39, 119, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .btn-secondary:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.15);
+    box-shadow: 0 6px 24px rgba(219, 39, 119, 0.45);
+    transform: translateY(-2px);
 }
 
 .btn-outline {
     background: transparent;
     border: 2px solid var(--color-primary);
     color: var(--color-primary-light);
+    backdrop-filter: blur(10px);
 }
 
 .btn-outline:hover {
-    background: hsla(var(--hue-primary), 70%, 60%, 0.1);
+    background: rgba(124, 58, 237, 0.12);
+    border-color: var(--color-primary-light);
+    color: white;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
 }
 
 .btn-ghost {
     background: transparent;
     color: var(--color-text-muted);
+    border: 1px solid transparent;
 }
 
 .btn-ghost:hover {
     color: var(--color-text-main);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--glass-border);
 }
 
 /* Sizes */
 .btn-sm {
-    padding: 0.4rem 0.8rem;
+    padding: 0.5rem 1rem;
     font-size: 0.875rem;
+    border-radius: 8px;
 }
 
 .btn-md {
-    padding: 0.6rem 1.2rem;
+    padding: 0.75rem 1.5rem;
     font-size: 1rem;
+    border-radius: 10px;
 }
 
 .btn-lg {
-    padding: 0.8rem 2rem;
+    padding: 1rem 2.5rem;
     font-size: 1.125rem;
+    border-radius: 12px;
+    font-weight: 700;
 }

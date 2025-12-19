@@ -11,7 +11,7 @@ const CourseCard = ({ id, title, instructor, rating, students, level, image, onE
         <div className="course-card glass-panel group">
             <div className="course-image-wrapper">
                 <Link to={`/course/${id}`}>
-                    <img src={image} alt={title} className="course-image" />
+                    <img src={image || "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"} alt={title} className="course-image" />
                 </Link>
                 <div className="course-overlay">
                     {isEnrolled ? (
